@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age-O-Meter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      margin: 0;
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    input {
+      padding: 10px;
+      border: 2px solid #333;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      width: 200px;
+      text-align: center;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff7e5f;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #eb5757;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Age-O-Meter 🎉</h1>
+  <input type="number" id="birthYear" placeholder="Enter birth year">
+  <button onclick="calculateAge()">Check Age</button>
+  <div id="result"></div>
+
+  <script>
+    function calculateAge() {
+      const birthYear = document.getElementById("birthYear").value;
+      if (!birthYear) {
+        document.getElementById("result").innerText = "Please enter a year!";
+        return;
+      }
+      const currentYear = new Date().getFullYear();
+      const age = currentYear - birthYear;
+
+      let message = `You are ${age} years old 🎂`;
+      if (age < 18) {
+        message += " - Still a young star 🌟";
+      } else if (age < 30) {
+        message += " - Enjoy your youth 🎉";
+      } else if (age < 50) {
+        message += " - Adulting at its finest 💼";
+      } else {
+        message += " - Wise and strong 💪";
+      }
+
+      document.getElementById("result").innerText = message;
+    }
+  </script>
+</body>
+</html>
